@@ -1,0 +1,21 @@
+{
+  "routes": [
+    { "path": "/", "title": "FoodGuard AI" },
+    { "path": "/login", "title": "Sign in" },
+    { "path": "/register", "title": "Create account" },
+    { "path": "/forgot-password", "title": "Forgot password" },
+    { "path": "/reset-password", "title": "Reset password" },
+    { "path": "/admin/login", "title": "Administrator sign in" },
+    { "path": "/app", "title": "Dashboard" },
+    { "path": "/app/inventory", "title": "Food inventory" },
+    { "path": "/app/inventory/new", "title": "Add food" },
+    { "path": "/app/inventory/:id", "title": "Food details" },
+    { "path": "/app/predict", "title": "Expiry estimate" },
+    { "path": "/app/scan", "title": "Food photo scan" },
+    { "path": "/app/analytics", "title": "Waste analytics" },
+    { "path": "/app/notifications", "title": "Notifications" },
+    { "path": "/app/profile", "title": "Profile" },
+    { "path": "/app/settings", "title": "Reminder settings" },
+    { "path": "/admin", "title": "Administration" }
+  ]
+}

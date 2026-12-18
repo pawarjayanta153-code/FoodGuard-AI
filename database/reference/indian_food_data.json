@@ -1,0 +1,20 @@
+{
+  "aliases": {
+    "apple":["सफरचंद","सफरचंदे","safarchand","सेब","seb"],
+    "bananas":["केळी","केळे","केळं","keli","केला"],
+    "mango":["आंबा","आंबे","amba","aam","mangoes","mangos","आम"],
+    "papaya":["पपई","papai","papayas","पपीता"],
+    "litchi":["लिची","लीची","lychee","lychees","litchis"],
+    "guava":["पेरू","peru","guavas"],"pineapple":["अननस","ananas"],
+    "tomatoes":["टोमॅटो","टमाटर","tamatar"],"potatoes":["बटाटा","बटाटे","batata","आलू"],
+    "onions":["कांदा","कांदे","kanda","प्याज"],"spinach":["पालक","palak"],
+    "milk":["दूध","dudh"],"carrots":["गाजर","gajar"],"grapes":["द्राक्षे","द्राक्ष","draksha"],
+    "cucumber":["काकडी","kakdi"],"orange":["संत्रे","संत्रं","santra"],
+    "paneer":["पनीर"],"chapati":["पोळी","poli","roti","चपाती"],"idli":["इडली"],"cooked rice":["भात","bhat"],"dal":["डाळ","वरण"]
+  },
+  "nhb": {
+    "mango":{"days":[4,10],"condition":"Mature green","url":"https://nhb.gov.in/report_files/mango/MANGO.htm","note":"Whole, mature green mangoes at room temperature. Variety affects the range."},
+    "litchi":{"days":[2,3],"url":"https://nhb.gov.in/report_files/litchi/LITCHI.htm","note":"Whole litchi under ambient conditions, counted from harvest."},
+    "papaya":{"days":[7,21],"temp":[10,13],"rh":[85,90],"url":"https://nhb.gov.in/report_files/papaya/PAPAYA.htm","note":"Only at 10–13 °C and 85–90% relative humidity throughout storage."}
+  }
+}

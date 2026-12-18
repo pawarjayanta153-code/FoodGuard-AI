@@ -1,0 +1,14 @@
+node_modules/
+.venv-friend/
+.venv/
+venv/
+instance/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pyc
+backend/uploads/

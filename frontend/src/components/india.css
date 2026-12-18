@@ -1,0 +1,8 @@
+.weather-card,.india-fields{background:#f0f8f3;color:#1a4734;border:1px solid #cfe6da;border-radius:16px;padding:16px;margin:14px 0;line-height:1.55}
+.weather-line,.india-fields{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.weather-line strong{margin-right:auto}
+.weather-card small{display:block;margin-top:8px}
+.weather-card a{text-decoration:underline}
+.weather-card select,.india-fields input{border:1px solid #adccbe;background:white;color:#173e32;border-radius:9px;padding:9px;max-width:100%;font:inherit}
+.india-fields label{display:grid;gap:3px;flex:1;min-width:150px;font-size:13px}
+.india-fields small{flex-basis:100%}

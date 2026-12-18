@@ -1,0 +1,48 @@
+import React from 'react';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, spacing } from '../theme';
+import { imageUrl } from '../api';
+
+export function Page({ children, scroll = true, style }) {
+  const { ScrollView } = require('react-native');
+  const Container = scroll ? ScrollView : View;
+  return <Container style={[styles.page, style]} contentContainerStyle={scroll ? styles.scrollContent : undefined} keyboardShouldPersistTaps="handled"><View style={styles.inner}>{children}</View></Container>;
+}
+export function Heading({ title, eyebrow, subtitle, action }) {
+  return <View style={styles.headingRow}><View style={{ flex: 1 }}><Text style={styles.eyebrow}>{eyebrow || 'FOODGUARD AI'}</Text><Text style={styles.heading}>{title}</Text>{subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}</View>{action}</View>;
+}
+export function Card({ children, style }) { return <View style={[styles.card, style]}>{children}</View>; }
+export function Button({ title, onPress, icon, variant = 'primary', loading = false, disabled = false, style }) {
+  return <Pressable onPress={onPress} disabled={disabled || loading} style={({ pressed }) => [styles.button, variant === 'outline' && styles.buttonOutline, variant === 'quiet' && styles.buttonQuiet, (pressed && !disabled) && styles.pressed, style]}><>{loading ? <ActivityIndicator color={variant === 'primary' ? '#fff' : colors.forest} size="small" /> : icon ? <Ionicons name={icon} size={17} color={variant === 'primary' ? '#fff' : colors.forest} /> : null}<Text style={[styles.buttonText, variant !== 'primary' && styles.buttonTextOutline]}>{title}</Text></></Pressable>;
+}
+export function Field({ label, value, onChangeText, placeholder, secureTextEntry, keyboardType, autoCapitalize = 'sentences', multiline = false, hint, style, ...props }) {
+  return <View style={[styles.fieldWrap, style]}><Text style={styles.label}>{label}{hint ? <Text style={styles.hint}> · {hint}</Text> : null}</Text><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor="#98A69B" secureTextEntry={secureTextEntry} keyboardType={keyboardType} autoCapitalize={autoCapitalize} multiline={multiline} textAlignVertical={multiline ? 'top' : 'center'} style={[styles.input, multiline && styles.multiline]} {...props} /></View>;
+}
+export function ErrorText({ message, success = false }) { if (!message) return null; return <View style={[styles.message, success ? styles.success : styles.error]}><Ionicons name={success ? 'checkmark-circle' : 'alert-circle'} size={16} color={success ? colors.forest : colors.danger} /><Text style={[styles.messageText, success && { color: colors.forest }]}>{message}</Text></View>; }
+export function Tag({ children, tone = 'green' }) { return <Text style={[styles.tag, tone === 'orange' && styles.tagOrange, tone === 'red' && styles.tagRed, tone === 'neutral' && styles.tagNeutral]}>{children}</Text>; }
+export function StatCard({ label, value, icon, tone = 'green', caption }) { return <Card style={styles.statCard}><View style={[styles.statIcon, tone === 'orange' && styles.statIconOrange, tone === 'red' && styles.statIconRed]}><Ionicons name={icon} size={17} color={tone === 'red' ? colors.danger : tone === 'orange' ? '#9A6000' : colors.forest} /></View><Text style={styles.statLabel}>{label}</Text><Text style={styles.statValue}>{value}</Text>{caption ? <Text style={styles.statCaption}>{caption}</Text> : null}</Card>; }
+export function FoodRow({ item, onPress }) {
+  const expiry = item.manufacturer_expiry_date || item.estimated_expiry_date;
+  const days = expiry ? Math.ceil((new Date(`${expiry}T00:00:00`).getTime() - Date.now()) / 86400000) : null;
+  const expired = days !== null && days < 0;
+  const soon = days !== null && days <= 3;
+  const badge = days === null ? 'No date' : expired ? 'Past date' : days === 0 ? 'Today' : `${days}d left`;
+  return <Pressable onPress={onPress} style={({ pressed }) => [styles.foodRow, pressed && styles.pressed]}>
+    {item.image_url ? <Image source={{ uri: imageUrl(item.image_url) }} style={styles.foodImage} /> : <View style={[styles.foodImage, styles.foodImageFallback]}><Ionicons name="leaf-outline" size={20} color={colors.forest} /></View>}
+    <View style={styles.foodCopy}><Text style={styles.foodCategory}>{item.category} · {item.storage_type}</Text><Text style={styles.foodName} numberOfLines={1}>{item.name}</Text><Text style={styles.foodQuantity}>{item.quantity} {item.unit}</Text></View>
+    <View style={[styles.tag, expired ? styles.tagRed : soon ? styles.tagOrange : days === null ? styles.tagNeutral : styles.tag]}><Text style={{ color: expired ? colors.danger : soon ? '#946000' : days === null ? colors.muted : colors.forest, fontSize: 9, fontWeight: '800' }}>{badge}</Text><Text style={styles.miniDate}>{expiry || 'Add a date'}</Text></View>
+  </Pressable>;
+}
+export function SectionTitle({ title, action, onAction }) { return <View style={styles.sectionTitle}><Text style={styles.sectionTitleText}>{title}</Text>{action ? <Pressable onPress={onAction}><Text style={styles.sectionAction}>{action}</Text></Pressable> : null}</View>; }
+export function Empty({ title, body, action, onAction }) { return <View style={styles.empty}><View style={styles.emptyIcon}><Ionicons name="leaf-outline" size={21} color={colors.forest} /></View><Text style={styles.emptyTitle}>{title}</Text><Text style={styles.emptyBody}>{body}</Text>{action ? <Button title={action} icon="add" onPress={onAction} /> : null}</View>; }
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.canvas }, scrollContent: { paddingBottom: 25 }, inner: { padding: 17, gap: 14 },
+  headingRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 3 }, eyebrow: { color: colors.forest, fontSize: 8, fontWeight: '900', letterSpacing: 1.4 }, heading: { marginTop: 5, color: colors.ink, fontSize: 24, fontWeight: '800', letterSpacing: -1 }, subtitle: { marginTop: 4, color: colors.muted, fontSize: 10, lineHeight: 16 },
+  card: { padding: 14, borderRadius: 15, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
+  button: { minHeight: 44, paddingHorizontal: 16, borderRadius: 11, backgroundColor: colors.green, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, buttonOutline: { borderWidth: 1, borderColor: '#D4E3D7', backgroundColor: colors.white }, buttonQuiet: { backgroundColor: 'transparent' }, buttonText: { color: '#fff', fontSize: 11, fontWeight: '800' }, buttonTextOutline: { color: colors.forest }, pressed: { opacity: 0.82, transform: [{ scale: 0.99 }] },
+  fieldWrap: { gap: 6 }, label: { color: colors.ink, fontSize: 10, fontWeight: '750' }, hint: { color: colors.muted, fontSize: 9, fontWeight: '500' }, input: { minHeight: 43, paddingHorizontal: 11, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white, color: colors.ink, fontSize: 11 }, multiline: { minHeight: 76, paddingTop: 10 }, message: { flexDirection: 'row', alignItems: 'flex-start', gap: 7, padding: 11, borderRadius: 10 }, messageText: { flex: 1, color: colors.danger, fontSize: 9, lineHeight: 15 }, error: { backgroundColor: colors.paleRed }, success: { backgroundColor: colors.paleGreen },
+  tag: { paddingHorizontal: 8, paddingVertical: 6, borderRadius: 99, backgroundColor: colors.paleGreen, alignItems: 'center', justifyContent: 'center' }, tagOrange: { backgroundColor: colors.paleOrange }, tagRed: { backgroundColor: colors.paleRed }, tagNeutral: { backgroundColor: '#F0F3F0' }, statCard: { flex: 1, minWidth: '46%', padding: 12 }, statIcon: { width: 28, height: 28, borderRadius: 9, backgroundColor: colors.paleGreen, alignItems: 'center', justifyContent: 'center', marginBottom: 8 }, statIconOrange: { backgroundColor: colors.paleOrange }, statIconRed: { backgroundColor: colors.paleRed }, statLabel: { color: colors.muted, fontSize: 8, fontWeight: '700' }, statValue: { marginTop: 3, color: colors.ink, fontSize: 22, fontWeight: '850', letterSpacing: -0.9 }, statCaption: { color: colors.muted, fontSize: 8, marginTop: 1 },
+  foodRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 73, paddingHorizontal: 10, paddingVertical: 9, borderWidth: 1, borderColor: colors.border, borderRadius: 13, backgroundColor: colors.white }, foodImage: { width: 48, height: 48, borderRadius: 11, backgroundColor: '#EEF3EE' }, foodImageFallback: { alignItems: 'center', justifyContent: 'center' }, foodCopy: { flex: 1, minWidth: 0 }, foodCategory: { color: colors.forest, fontSize: 7, fontWeight: '800' }, foodName: { marginTop: 2, color: colors.ink, fontSize: 10, fontWeight: '800' }, foodQuantity: { marginTop: 3, color: colors.muted, fontSize: 8 }, miniDate: { marginTop: 3, color: colors.muted, fontSize: 7 }, sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, sectionTitleText: { color: colors.ink, fontSize: 12, fontWeight: '850' }, sectionAction: { color: colors.forest, fontSize: 9, fontWeight: '800' }, empty: { minHeight: 160, alignItems: 'center', justifyContent: 'center', padding: 18, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed', borderRadius: 15, backgroundColor: colors.white }, emptyIcon: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: colors.paleGreen }, emptyTitle: { marginTop: 10, color: colors.ink, fontSize: 11, fontWeight: '800' }, emptyBody: { marginTop: 4, marginBottom: 12, color: colors.muted, fontSize: 9, textAlign: 'center', lineHeight: 15 },
+});

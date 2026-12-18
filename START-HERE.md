@@ -1,0 +1,18 @@
+# FoodGuard India | Windows
+1. ZIP नवीन फोल्डरमध्ये Extract करा. जुन्या प्रोजेक्टची कॉपी सुरक्षित ठेवा.
+2. Python 3.12 आणि Node.js 22 किंवा 24 install केलेले असावेत. आधीचा server Ctrl+C ने बंद करा.
+3. Start-FoodGuard.cmd वर double-click करा. पहिल्या वेळी इंटरनेट लागेल. Terminal उघडा ठेवा.
+4. Laptop वर http://localhost:3000 उघडा. त्याच विश्वासू खाजगी Wi-Fi वर फोनसाठी terminal मधली Network link वापरा. HTTP वर वैयक्तिक माहिती टाळा.
+5. Register करा. हा नवीन local SQLite database आहे. फाइल instance/foodguard_local.db मध्ये असेल. जुना database, .env आणि खाजगी फोटो या ZIP मध्ये नाहीत. जुना डेटा चालू ठेवण्यासाठी server बंद असताना मूळ SQLite database व backend/uploads चा backup घ्या. त्यांची प्रत नव्या प्रोजेक्टमधील त्याच ठिकाणी पहिल्या run आधी ठेवा. XAMPP data आपोआप येत नाही.
+6. Food inventory मध्ये वस्तू भरा. पूर्ण फळाला Opening date देऊ नका. कापलेल्या फळासाठी खरी तारीख ठेवा. Photo scan मध्ये Fruits निवडा. Expiry estimate मध्ये Get weather वापरा. स्थान देणे ऐच्छिक आहे. फोनवर HTTP वर GPS चालला नाही तर शहर निवडा.
+7. आंब्यासाठी Fruits, Mature green, Room Temperature आणि खरी Harvest date लागते. लिचीसाठी काढणीची तारीख आणि खोलीचे तापमान लागते. पपईसाठी प्रत्यक्ष 10–13 °C आणि 85–90% आर्द्रता आवश्यक. इतर परिस्थितीत USDA संदर्भ लागू होऊ शकतो. कोणताही अंदाज खाण्यास सुरक्षित असल्याची हमी देत नाही.
+
+## Scope and sources
+The browser interface includes weather, manual storage readings and per-estimate harvest inputs. The separate Expo client shares the API but does not have the new weather and harvest controls. Use the browser on a phone for all controls. Weather is fetched on request from https://open-meteo.com/ (noncommercial free tier, CC BY 4.0). Coordinates are rounded to two decimals. Use actual storage readings. Outdoor weather does not determine shelf life.
+
+NHB India post-harvest sources and English/Marathi aliases are in database/reference/indian_food_data.json. The three windows count from harvest, never purchase. The 25 °C cutoff for withholding warm US pantry estimates is an app precaution, not an official safety threshold. A missing reading is not proof of proper storage. Apple still uses FoodKeeper. Do not treat reference dates as expiry guarantees. FoodKeeper fallback may be unavailable for Indian dishes. No validated Indian time-to-spoilage training data was supplied.
+
+## Experimental photo model
+Source: Sultana, Nusrat, Musfika Jahan and Mohammad Shorif Uddin (2022), Fresh and Rotten Fruits Dataset for Machine-Based Evaluation of Fruit Quality, Mendeley Data V1, https://doi.org/10.17632/bdd69gyhv8.1 . AgML conversion https://huggingface.co/datasets/Project-AgML/fresh_rotten_fruit_classification revision 65d4488931fef98c76bf996180064397fbe7da34, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Derived features and ExtraTrees weights supplied, images omitted.
+Train with Python 3.12, requirements.txt plus pyarrow 26.0.1. Run python -m ai.train_images with the two augmented parquet file paths in ascending order. 12,335 augmented samples. Apples, bananas, grapes, guavas, jujubes, oranges, pomegranates and strawberries only. The model uses color and texture. It cannot test microbes, distinguish overripe reliably or reject all unsupported images.
+Evaluation: withhold guava and orange (3,186 augmented examples), train on six fruits, aggregate class votes for fresh vs rotten at 0.5. Balanced accuracy 79.6%. This experiment does not measure fruit identification, expiry prediction, performance at UI abstention thresholds or real user photos. Final weights use all eight fruits. Augmented examples are correlated. No independent household study. Appearance never extends or computes a date.
